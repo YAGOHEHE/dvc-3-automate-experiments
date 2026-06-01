@@ -1,7 +1,7 @@
 schema: '2.0'
 stages:
   data_load:
-    cmd: python src/data_load.py --config=params.yaml
+    cmd: python3 src/data_load.py --config=params.yaml
     deps:
     - path: src/data_load.py
       hash: md5
@@ -17,7 +17,7 @@ stages:
       md5: 4224576f0267bf88902f87f0f6200967
       size: 2757
   feature_extraction:
-    cmd: python src/featurization.py --config=params.yaml
+    cmd: python3 src/featurization.py --config=params.yaml
     deps:
     - path: data/iris.csv
       hash: md5
@@ -33,7 +33,7 @@ stages:
       md5: 4224576f0267bf88902f87f0f6200967
       size: 2757
   split_dataset:
-    cmd: python src/split_dataset.py --config=params.yaml
+    cmd: python3 src/split_dataset.py --config=params.yaml
     deps:
     - path: data/iris_featurized.csv
       hash: md5
@@ -62,7 +62,7 @@ stages:
       md5: 62ad220902012b3562015caf7c38f7e7
       size: 2217
   train:
-    cmd: python src/train.py --config=params.yaml
+    cmd: python3 src/train.py --config=params.yaml
     deps:
     - path: data/train.csv
       hash: md5
@@ -70,15 +70,15 @@ stages:
       size: 2217
     - path: src/train.py
       hash: md5
-      md5: e5059959a6d644ecda7531d0d0938eb5
-      size: 1045
+      md5: c007314140f8acebc87c5a25a42360c3
+      size: 1041
     outs:
     - path: data/model.joblib
       hash: md5
-      md5: cc0a8e43a6fa23ca5666b81f058fcc00
+      md5: 7c25b751073dd976762b63fc39308a9e
       size: 959
   evaluate:
-    cmd: python src/evaluate.py --config=params.yaml
+    cmd: python3 src/evaluate.py --config=params.yaml
     deps:
     - path: data/classes.json
       hash: md5
@@ -86,7 +86,7 @@ stages:
       size: 56
     - path: data/model.joblib
       hash: md5
-      md5: cc0a8e43a6fa23ca5666b81f058fcc00
+      md5: 7c25b751073dd976762b63fc39308a9e
       size: 959
     - path: data/test.csv
       hash: md5
@@ -99,9 +99,9 @@ stages:
     outs:
     - path: data/cm.csv
       hash: md5
-      md5: 82534b7008e021ce589a6536af98207c
-      size: 626
+      md5: 4323281bd055db4290b615d0e6b2b137
+      size: 573
     - path: data/metrics.json
       hash: md5
-      md5: 5244ab2daacf34638abf614199ce5f6f
-      size: 33
+      md5: d533847a0ca14ca93752b1b1f1df349e
+      size: 32
